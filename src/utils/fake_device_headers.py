@@ -60,7 +60,7 @@ class DeviceHeaders:
         return f"{self.__proxy_app}/{self.__version}/{agent_os}/{randint(2000000000000, 3000000000000)}"
 
     @staticmethod
-    def generate_pc_model(self) -> str:
+    def generate_pc_model() -> str:
         digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
         pc_code = ""
