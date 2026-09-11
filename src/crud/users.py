@@ -1,4 +1,5 @@
 from sqlalchemy import select, delete, insert, update
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.database import SessionDep
 from src.models import UsersOrm
@@ -6,7 +7,7 @@ from src.schemas import UserAddModel
 from src.services.auth import hash_password, verify_password
 
 
-async def add_user_to_db(session: SessionDep, user: UserAddModel) -> UsersOrm:
+async def add_user_to_db(session: AsyncSession, user: UserAddModel) -> UsersOrm:
     hashed_pwd = hash_password(user.password)
 
     user = UsersOrm(
@@ -22,7 +23,7 @@ async def add_user_to_db(session: SessionDep, user: UserAddModel) -> UsersOrm:
     return user
 
 
-async def check_user(session: SessionDep, user: UserAddModel) -> UsersOrm | None:
+async def check_user(session: AsyncSession, user: UserAddModel) -> UsersOrm | None:
     stmt = select(UsersOrm).filter_by(username=user.username)
     result = await session.execute(stmt)
 

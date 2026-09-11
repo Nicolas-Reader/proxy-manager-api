@@ -1,6 +1,7 @@
 from typing import Optional
 
 from sqlalchemy import select, delete, insert, update
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.database import SessionDep
 from src.models import SubscriptionsOrm
@@ -8,7 +9,7 @@ from src.schemas import SubscriptionAddModel
 from src.utils.fake_device_headers import DeviceHeaders
 
 
-async def add_subscription_to_db(session: SessionDep, user_id: int, sub_data: SubscriptionAddModel):
+async def add_subscription_to_db(session: AsyncSession, user_id: int, sub_data: SubscriptionAddModel):
     if sub_data.device_headers is None:
         device_h = DeviceHeaders.from_random_data()
         sub_data.device_headers = device_h.generate()
@@ -23,7 +24,7 @@ async def add_subscription_to_db(session: SessionDep, user_id: int, sub_data: Su
     await session.commit()
 
 
-async def get_user_subscriptions(session: SessionDep, user_id: int, start: int, limit: Optional[int]) -> list[dict]:
+async def get_user_subscriptions(session: AsyncSession, user_id: int, start: int, limit: Optional[int]) -> list[dict]:
     stmt = (
         select(SubscriptionsOrm)
             .filter_by(user_id=user_id)
@@ -35,5 +36,16 @@ async def get_user_subscriptions(session: SessionDep, user_id: int, start: int, 
     return result.scalars().all()
 
 
-async def get_user_subscription(session: SessionDep, sub_id: int,) -> SubscriptionsOrm:
+async def get_user_subscription(session: AsyncSession, sub_id: int) -> SubscriptionsOrm | None:
     return await session.get(SubscriptionsOrm, sub_id)
+
+async def update_group_id(session: AsyncSession, user_id: int, sub_id, group_id):
+    stmt = (
+        update(SubscriptionsOrm)
+        .filter_by(user_id=user_id, id=sub_id)
+        .values(
+            group_id=group_id
+        )
+    )
+
+    await session.execute(stmt)
