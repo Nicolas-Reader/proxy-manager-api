@@ -10,6 +10,7 @@ config = AuthXConfig()
 config.JWT_SECRET_KEY = settings.AUTH_KEY
 config.JWT_ACCESS_COOKIE_NAME = "auth_token"
 config.JWT_TOKEN_LOCATION = ["cookies"]
+config.JWT_COOKIE_CSRF_PROTECT = False
 
 security = AuthX(config=config)
 pwd_hash = PasswordHash.recommended()
@@ -20,7 +21,9 @@ def create_access_token(user_id: int) -> tuple[str, str]:
     return config.JWT_ACCESS_COOKIE_NAME, security.create_access_token(uid=str(user_id))
 
 async def get_user_id_from_token(request: Request) -> int:
-    return int(await security.get_current_subject(request))
+    token = await security.get_token_from_request(request)
+    payload = security.verify_token(token, verify_csrf=False)
+    return int(payload.sub)
 
 def hash_password(password: str) -> str:
     return pwd_hash.hash(password)
