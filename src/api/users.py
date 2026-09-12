@@ -8,6 +8,6 @@ router = APIRouter(
     dependencies=[SecurityRequiredDep]
 )
 
-@router.get("/<username>")
+@router.get("/{username}")
 async def user_profile():
     pass                # Б** честно пока хз что можно написать в профиль, поэтому пойду писать подписки :-)

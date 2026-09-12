@@ -18,6 +18,7 @@ router = APIRouter(
 @router.post("/")
 async def add_subscription(data: SubscriptionAddModel, session: SessionDep, request: Request):
     user_id = await get_user_id_from_token(request)
+
     await add_subscription_to_db(session, user_id, data)
 
     return {"ok": True}
@@ -30,7 +31,7 @@ async def all_user_subscriptions(session: SessionDep, request: Request, start: i
     return await get_user_subscriptions(session, user_id, start, limit)
 
 
-@router.get("/<sub_id>")
+@router.get("/{sub_id}")
 async def subscription_info(sub_id: int, session: SessionDep, request: Request):
     user_id = await get_user_id_from_token(request)
 
