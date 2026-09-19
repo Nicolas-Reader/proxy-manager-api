@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from src.services.auth import SecurityRequiredDep
+from src.depends import SecurityRequiredDep
 
 router = APIRouter(
     prefix="/users",

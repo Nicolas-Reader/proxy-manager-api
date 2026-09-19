@@ -1,7 +1,6 @@
 from sqlalchemy import select, delete, insert, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.database import SessionDep
 from src.models import UsersOrm
 from src.schemas import UserAddModel
 from src.services.auth import hash_password, verify_password

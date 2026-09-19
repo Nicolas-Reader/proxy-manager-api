@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from authx import AuthX, AuthXConfig
 from fastapi import Depends, Request
 
@@ -11,11 +13,12 @@ config.JWT_SECRET_KEY = settings.AUTH_KEY
 config.JWT_ACCESS_COOKIE_NAME = "auth_token"
 config.JWT_TOKEN_LOCATION = ["cookies"]
 config.JWT_COOKIE_CSRF_PROTECT = False
+config.JWT_ACCESS_TOKEN_EXPIRES = timedelta(days=1)
 
 security = AuthX(config=config)
 pwd_hash = PasswordHash.recommended()
 
-SecurityRequiredDep = Depends(security.access_token_required)
+
 
 def create_access_token(user_id: int) -> tuple[str, str]:
     return config.JWT_ACCESS_COOKIE_NAME, security.create_access_token(uid=str(user_id))

@@ -3,7 +3,7 @@ from typing import Optional, Annotated
 from fastapi import APIRouter, Request, Header
 from redis.asyncio import Redis
 
-from src.database import RedisDep
+from src.depends import RedisDep
 
 router = APIRouter(
     prefix="/headers",
