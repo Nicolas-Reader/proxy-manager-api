@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from src.services.auth import SecurityRequiredDep
+from src.depends import SecurityRequiredDep
 
 router = APIRouter(
     prefix="/users",
@@ -8,6 +8,6 @@ router = APIRouter(
     dependencies=[SecurityRequiredDep]
 )
 
-@router.get("/<username>")
+@router.get("/{username}")
 async def user_profile():
     pass                # Б** честно пока хз что можно написать в профиль, поэтому пойду писать подписки :-)

@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Response, HTTPException, status
 
 from src.crud.users import add_user_to_db, check_user
-from src.database import SessionDep
 from src.schemas import UserAddModel
 from src.services.auth import create_access_token
+from src.depends import SessionDep
 
 router = APIRouter(
     prefix="/auth",

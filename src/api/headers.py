@@ -3,7 +3,7 @@ from typing import Optional, Annotated
 from fastapi import APIRouter, Request, Header
 from redis.asyncio import Redis
 
-from src.database import RedisDep
+from src.depends import RedisDep
 
 router = APIRouter(
     prefix="/headers",
@@ -38,7 +38,7 @@ async def app_headers_checker(user_id: int, request: Request, redis: RedisDep, u
     return info_configs
 
 
-@router.get("/get/<user_id>", description="Using this url you can get headers from db.")
+@router.get("/get", description="Using this url you can get headers from db.")
 async def get_user_headers(user_id: int, redis: RedisDep):
     headers = await redis.hgetall(f"headers:{user_id}")
 

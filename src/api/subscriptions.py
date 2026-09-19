@@ -5,9 +5,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.exceptions import HTTPException
 
 from src.crud.subscriptions import get_user_subscriptions, add_subscription_to_db, get_user_subscription
-from src.database import SessionDep
 from src.schemas import SubscriptionAddModel
-from src.services.auth import SecurityRequiredDep, get_user_id_from_token
+from src.services.auth import get_user_id_from_token
+
+from src.depends import SessionDep, SecurityRequiredDep, UserIdDep
 
 router = APIRouter(
     prefix="/subscriptions",
@@ -16,24 +17,19 @@ router = APIRouter(
 )
 
 @router.post("/")
-async def add_subscription(data: SubscriptionAddModel, session: SessionDep, request: Request):
-    user_id = await get_user_id_from_token(request)
+async def add_subscription(data: SubscriptionAddModel, session: SessionDep, user_id: UserIdDep):
     await add_subscription_to_db(session, user_id, data)
 
     return {"ok": True}
 
 
 @router.get("/")
-async def all_user_subscriptions(session: SessionDep, request: Request, start: int = 0, limit: Optional[int] = None):
-    user_id = await get_user_id_from_token(request)
-
+async def all_user_subscriptions(session: SessionDep, user_id: UserIdDep, start: int = 0, limit: Optional[int] = None):
     return await get_user_subscriptions(session, user_id, start, limit)
 
 
-@router.get("/<sub_id>")
-async def subscription_info(sub_id: int, session: SessionDep, request: Request):
-    user_id = await get_user_id_from_token(request)
-
+@router.get("/{sub_id}")
+async def subscription_info(sub_id: int, session: SessionDep, user_id: UserIdDep):
     sub = await get_user_subscription(session, sub_id)
 
     if not sub:

@@ -20,12 +20,10 @@ async def get_session() -> AsyncGenerator:
     async with session() as s:
         yield s
 
-SessionDep = Annotated[AsyncSession, Depends(get_session)]
-RedisDep = Annotated[Redis, Depends(get_redis)]
-
 
 class Base(DeclarativeBase):
     pass
+
 
 async def init_db():
     async with engine.begin() as conn:
