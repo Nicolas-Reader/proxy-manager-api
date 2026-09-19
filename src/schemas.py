@@ -1,6 +1,6 @@
 from typing import Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, HttpUrl
 
 
 class UserAddModel(BaseModel):
@@ -9,7 +9,7 @@ class UserAddModel(BaseModel):
 
 class SubscriptionAddModel(BaseModel):
     name: str
-    url: str
+    url: HttpUrl
 
     device_headers: Optional[dict] = Field(
         description="Generates, if not implemented. PS: See in chapter 'Headers' how to get them."

@@ -26,10 +26,9 @@ async def check_user(session: AsyncSession, user: UserAddModel) -> UsersOrm | No
     stmt = select(UsersOrm).filter_by(username=user.username)
     result = await session.execute(stmt)
 
-    db_user = result.one_or_none()
+    db_user = result.scalar_one_or_none()
 
-    print(db_user)
-    if db_user and verify_password(user.password, db_user[0].password_hash):
-        return db_user[0]
+    if verify_password(user.password, db_user.password_hash):
+        return db_user
     return None
 
