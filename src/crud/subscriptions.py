@@ -38,6 +38,15 @@ async def get_user_subscriptions(session: AsyncSession, user_id: int, start: int
 async def get_user_subscription(session: AsyncSession, sub_id: int) -> SubscriptionsOrm | None:
     return await session.get(SubscriptionsOrm, sub_id)
 
+async def get_subscriptions_by_group(session: AsyncSession, sub_group_id: int) -> list[SubscriptionsOrm]:
+    stmt = (
+        select(SubscriptionsOrm)
+            .filter_by(group_id=sub_group_id)
+    )
+    result = await session.execute(stmt)
+
+    return result.scalars().all()
+
 async def change_sub_group(session: AsyncSession, user_id: int, sub_id: int, group_id: int):
     stmt = (
         update(SubscriptionsOrm)

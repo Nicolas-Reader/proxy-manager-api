@@ -1,13 +1,9 @@
-from typing import Optional
+from fastapi import APIRouter, HTTPException
 
-from fastapi import APIRouter, Request
-from sqlalchemy.ext.asyncio import AsyncSession
-from starlette.exceptions import HTTPException
-
-from src.crud.subscriptions import get_user_subscriptions, add_subscription_to_db, get_user_subscription
-from src.database import SessionDep
-from src.schemas import SubscriptionAddModel, AddSubGroupModel
-from src.services.auth import SecurityRequiredDep, get_user_id_from_token
+from src.crud.sub_groups import add_sub_group, get_sub_group
+from src.crud.subscriptions import change_sub_group, get_subscriptions_by_group
+from src.schemas import AddSubGroupModel
+from src.depends import SessionDep, SecurityRequiredDep, UserIdDep
 
 router = APIRouter(
     prefix="/sub_groups",
@@ -16,4 +12,28 @@ router = APIRouter(
 )
 
 @router.post("/")
-async def add_sub_group(data: AddSubGroupModel):
+async def create_sub_group(session: SessionDep, data: AddSubGroupModel, user_id: UserIdDep):
+    sub_group = await add_sub_group(session)
+
+    for sub_id in data.included_sub_ids:
+        await change_sub_group(session, user_id, sub_id, sub_group.id)
+
+    return {"ok": True}
+
+@router.get("/")
+async def get_user_sub_group(session: SessionDep, user_id: UserIdDep):
+    sub_group = await get_sub_group(session, user_id=user_id)
+
+    if sub_group is None:
+        raise HTTPException(status_code=404, detail="Subscription group not found")
+
+    subscriptions = await get_subscriptions_by_group(session, sub_group.id)
+
+    return {
+        "id": sub_group.id,
+        "public_id": sub_group.public_id,
+        "subscriptions": subscriptions
+    }
+
+
+

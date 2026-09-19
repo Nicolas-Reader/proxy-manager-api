@@ -18,10 +18,17 @@ async def add_sub_group(session: AsyncSession) -> SubGroupsOrm:
 
     return sub_group
 
-async def get_id_by_public_id(session: AsyncSession, public_id: str) -> int | None:
-    stmt = select(SubGroupsOrm).filter_by(public_id=public_id)
+async def get_sub_group(session: AsyncSession, **filters) -> SubGroupsOrm | None:
+    """
+    :param session: SqlAlchemy Session
+    :param filters: user_id or public_id
+    :return: Group Model or None
+    """
+
+    stmt = select(SubGroupsOrm).filter_by(**filters)
 
     result = await session.execute(stmt)
-    sub_group = result.one_or_none()
+    sub_group = result.scalar_one_or_none()
 
-    return sub_group[0] if sub_group else None
+    return sub_group
+
