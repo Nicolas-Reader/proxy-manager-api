@@ -29,11 +29,7 @@ async def app_headers_checker(user_id: int, request: Request, redis: RedisDep, u
 
     info_configs = []
     for text in ["👋 Увидели ваши заголовки", "📦 Заголовки успешно сохранены ✅", "🎉 Можете переходить обратно на сайт ↩️"]:
-        info_configs.append({
-          "remarks": text,
-          "inbounds": [],
-          "outbounds": []
-        })
+        info_configs.append({"remarks": text})
 
     return info_configs
 

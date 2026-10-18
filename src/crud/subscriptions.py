@@ -30,30 +30,24 @@ async def get_user_subscriptions(session: AsyncSession, user_id: int, start: int
             .offset(start)
             .limit(limit)
     )
-    result = await session.execute(stmt)
+    result = await session.scalars(stmt)
 
-    return result.scalars().all()
+    return result.all()
+
+
+async def _get_subscriptions_by_ids(session: AsyncSession, sub_ids: list[int] | int, user_id: int = None):
+    if isinstance(sub_ids, int):
+        sub_ids = [sub_ids]
+
+    stmt = select(SubscriptionsOrm).where(
+        SubscriptionsOrm.id.in_(sub_ids),
+        (SubscriptionsOrm.user_id == user_id) if user_id else None
+    )
+
+    result = await session.scalars(stmt)
+
+    return result.all()
 
 
 async def get_user_subscription(session: AsyncSession, sub_id: int) -> SubscriptionsOrm | None:
     return await session.get(SubscriptionsOrm, sub_id)
-
-async def get_subscriptions_by_group(session: AsyncSession, sub_group_id: int) -> list[SubscriptionsOrm]:
-    stmt = (
-        select(SubscriptionsOrm)
-            .filter_by(group_id=sub_group_id)
-    )
-    result = await session.execute(stmt)
-
-    return result.scalars().all()
-
-async def change_sub_group(session: AsyncSession, user_id: int, sub_id: int, group_id: int):
-    stmt = (
-        update(SubscriptionsOrm)
-        .filter_by(user_id=user_id, id=sub_id)
-        .values(
-            group_id=group_id
-        )
-    )
-
-    await session.execute(stmt)
