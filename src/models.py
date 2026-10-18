@@ -1,7 +1,7 @@
 from typing import Annotated, Dict, Any
 
 from sqlalchemy import ForeignKey, String
-from sqlalchemy.orm import mapped_column, Mapped
+from sqlalchemy.orm import mapped_column, Mapped, relationship
 from sqlalchemy.dialects.postgresql import JSONB
 
 from src.database import Base
@@ -25,7 +25,6 @@ class SubscriptionsOrm(Base):
     id: Mapped[int_pkey]
 
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
-    group_id: Mapped[int | None] = mapped_column(ForeignKey("sub_groups.id"), nullable=True)
 
     name: Mapped[str] = mapped_column(String(256))
     url: Mapped[str]
@@ -40,3 +39,21 @@ class SubGroupsOrm(Base):
     public_id: Mapped[str] = mapped_column(String(21), unique=True)
 
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+
+    subscriptions: Mapped[list[SubscriptionsOrm]] = relationship(
+        secondary="subscription_groups",
+    )
+
+
+class SubscriptionsGroupOrm(Base):
+    __tablename__ = "subscriptions_groups"
+
+    subscription_id: Mapped[int] = mapped_column(
+        ForeignKey("subscriptions.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+
+    group_id: Mapped[int] = mapped_column(
+        ForeignKey("sub_groups.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
