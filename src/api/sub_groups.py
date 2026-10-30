@@ -28,7 +28,7 @@ async def get_user_sub_groups(session: SessionDep, user_id: UserIdDep):
 async def add_sub_to_group(session: SessionDep, public_id: str, sub_id: int, user_id: UserIdDep):
     sub_groups = await get_sub_groups(session, public_id=public_id)
 
-    if not sub_groups:
+    if len(sub_groups) <= 0:
         raise HTTPException(status_code=404, detail="Subscription group not found")
 
     await add_subs_to_group(session, user_id, sub_groups[0], sub_id)

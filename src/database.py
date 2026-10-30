@@ -16,14 +16,12 @@ engine = create_async_engine(
 
 session = async_sessionmaker(engine, expire_on_commit=False)
 
-async def get_session() -> AsyncGenerator:
-    async with session() as s:
-        yield s
-
-
 class Base(DeclarativeBase):
     pass
 
+async def get_session() -> AsyncGenerator:
+    async with session() as s:
+        yield s
 
 async def init_db():
     async with engine.begin() as conn:
@@ -31,4 +29,4 @@ async def init_db():
 
 async def drop_tables():
     async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+        await conn.run_sync(Base.metadata.drop_all)

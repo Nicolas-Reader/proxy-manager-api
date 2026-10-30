@@ -1,5 +1,6 @@
 from typing import Annotated
 from fastapi import Depends
+from httpx import AsyncClient
 
 from redis import Redis
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -13,3 +14,5 @@ UserIdDep = Annotated[int, Depends(get_user_id_from_token)]
 
 SessionDep = Annotated[AsyncSession, Depends(get_session)]
 RedisDep = Annotated[Redis, Depends(get_redis)]
+
+HTTPClientDep = Annotated[AsyncClient, Depends(lambda r: r.app.state.http_client)]
