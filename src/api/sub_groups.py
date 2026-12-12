@@ -12,14 +12,17 @@ router = APIRouter(
 
 @router.post("/")
 async def create_sub_group(session: SessionDep, data: AddSubGroupModel, user_id: UserIdDep):
-    sub_group = await add_sub_group(session)
+    sub_group = await add_sub_group(session, user_id)
 
     await add_subs_to_group(session, user_id, sub_group, data.included_sub_ids)
 
-    return {"ok": True}
+    return {
+        "public_id": sub_group.public_id,
+        "ok": True
+    }
 
 
-@router.get("/", response_model=SubGroupResponse)
+@router.get("/", response_model=list[SubGroupResponse])
 async def get_user_sub_groups(session: SessionDep, user_id: UserIdDep):
     return await get_sub_groups(session, user_id=user_id)
 
@@ -28,8 +31,10 @@ async def get_user_sub_groups(session: SessionDep, user_id: UserIdDep):
 async def add_sub_to_group(session: SessionDep, public_id: str, sub_id: int, user_id: UserIdDep):
     sub_groups = await get_sub_groups(session, public_id=public_id)
 
-    if len(sub_groups) <= 0:
-        raise HTTPException(status_code=404, detail="Subscription group not found")
+    if len(sub_groups) <= 0: raise HTTPException(
+        status_code=404,
+        detail="Subscription group not found"
+    )
 
     await add_subs_to_group(session, user_id, sub_groups[0], sub_id)
 
@@ -40,8 +45,10 @@ async def add_sub_to_group(session: SessionDep, public_id: str, sub_id: int, use
 async def remove_sub_from_group(session: SessionDep, public_id: str, sub_id: int, user_id: UserIdDep):
     sub_groups = await get_sub_groups(session, public_id=public_id)
 
-    if not sub_groups:
-        raise HTTPException(status_code=404, detail="Subscription group not found")
+    if not sub_groups: raise HTTPException(
+        status_code=404,
+        detail="Subscription group not found"
+    )
 
     await remove_subs_from_group(session, user_id, sub_groups[0], sub_id)
 

@@ -41,7 +41,8 @@ class SubGroupsOrm(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
 
     subscriptions: Mapped[list[SubscriptionsOrm]] = relationship(
-        secondary="subscription_groups",
+        secondary="subscriptions_groups",
+        lazy="selectin",
     )
 
 

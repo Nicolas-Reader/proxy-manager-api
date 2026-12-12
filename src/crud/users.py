@@ -28,7 +28,7 @@ async def check_user(session: AsyncSession, user: UserAddModel) -> UsersOrm | No
 
     db_user = result.scalar_one_or_none()
 
-    if verify_password(user.password, db_user.password_hash):
+    if db_user and verify_password(user.password, db_user.password_hash):
         return db_user
     return None
 

@@ -37,5 +37,5 @@ app = FastAPI(lifespan=lifespan)
 for router in get_routers():
     app.include_router(router)
 
-asyncio.create_task(drop_tables())
-asyncio.create_task(init_db())
+# asyncio.create_task(drop_tables())
+# asyncio.create_task(init_db())

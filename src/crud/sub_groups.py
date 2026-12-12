@@ -7,9 +7,10 @@ from src.crud.subscriptions import _get_subscriptions_by_ids
 from src.models import SubGroupsOrm
 
 
-async def add_sub_group(session: AsyncSession) -> SubGroupsOrm:
+async def add_sub_group(session: AsyncSession, user_id: int) -> SubGroupsOrm:
     sub_group = SubGroupsOrm(
         public_id=nanoid.generate(),
+        user_id=user_id
     )
 
     session.add(sub_group)

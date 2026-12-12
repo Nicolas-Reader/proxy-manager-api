@@ -9,7 +9,6 @@ from src.config import settings, get_redis
 
 engine = create_async_engine(
     url=settings.DB_URL,
-    echo=True,
     # poll_size=5,
     # max_overflow=10
 )

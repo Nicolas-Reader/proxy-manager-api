@@ -32,10 +32,15 @@ async def all_user_subscriptions(session: SessionDep, user_id: UserIdDep, start:
 async def subscription_info(sub_id: int, session: SessionDep, user_id: UserIdDep):
     sub = await get_user_subscription(session, sub_id)
 
-    if not sub:
-        raise HTTPException(status_code=404, detail="Subscription not found")
-    if sub.user_id != user_id:
-        raise HTTPException(status_code=403, detail="Access to this subscription denied")
+    if not sub: raise HTTPException(
+        status_code=404,
+        detail="Subscription not found"
+    )
+
+    if sub.user_id != user_id: raise HTTPException(
+        status_code=403,
+        detail="Access to this subscription denied"
+    )
 
     return sub
 

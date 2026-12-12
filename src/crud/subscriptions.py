@@ -23,7 +23,7 @@ async def add_subscription_to_db(session: AsyncSession, user_id: int, sub_data: 
     await session.commit()
 
 
-async def get_user_subscriptions(session: AsyncSession, user_id: int, start: int, limit: Optional[int]) -> list[SubscriptionsOrm]:
+async def get_user_subscriptions(session: AsyncSession, user_id: int, start: int, limit: Optional[int] = None) -> list[SubscriptionsOrm]:
     stmt = (
         select(SubscriptionsOrm)
             .filter_by(user_id=user_id)

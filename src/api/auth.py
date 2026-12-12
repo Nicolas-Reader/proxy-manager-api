@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Response, HTTPException, status
 
 from src.crud.users import add_user_to_db, check_user
+from src.models import UsersOrm
 from src.schemas import UserAddModel
 from src.services.auth import create_access_token
 from src.depends import SessionDep
@@ -22,15 +23,17 @@ async def register(data: UserAddModel, session: SessionDep, response: Response):
 
 @router.post("/login")
 async def login(data: UserAddModel, session: SessionDep, response: Response):
-    user_or_none = await check_user(session, user=data)
+    user: UsersOrm | None = await check_user(session, user=data)
 
-    if user_or_none is None:
-        raise HTTPException(
-            status_code=401,
-            detail="username or password incorrect"
-        )
+    if user is None: raise HTTPException(
+        status_code=401,
+        detail="username or password incorrect"
+    )
 
-    token_name, token = create_access_token(user_or_none.id)
+    token_name, token = create_access_token(user.id)
     response.set_cookie(token_name, token)
 
-    return {"ok": True}
+    return {
+        "user_id": user.id,
+        "ok": True
+    }
