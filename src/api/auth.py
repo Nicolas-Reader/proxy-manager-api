@@ -8,7 +8,8 @@ from src.depends import SessionDep
 
 router = APIRouter(
     prefix="/auth",
-    tags=["auth"])
+    tags=["auth"]
+)
 
 
 @router.post("/register")

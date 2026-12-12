@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     DB_USER: str
     DB_PASS: str
 
+    REDIS_HOST: str
+    REDIS_PORT: int
+
     @property
     def DB_URL(self):
         return ("postgresql+asyncpg://{user}:{password}@{host}:{port}"
@@ -31,6 +34,14 @@ class Settings(BaseSettings):
                     host=self.DB_HOST,
                     port=self.DB_PORT
         ))
+
+    @property
+    def REDIS_URL(self):
+        return ("redis://{host}:{port}"
+                .format(
+                    host=settings.REDIS_HOST,
+                    port=settings.REDIS_PORT,
+                ))
 
     model_config = SettingsConfigDict(
         env_file=_ENV_PATH,

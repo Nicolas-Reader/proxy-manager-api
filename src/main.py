@@ -1,4 +1,3 @@
-import asyncio
 from contextlib import asynccontextmanager
 
 import httpx
@@ -6,16 +5,19 @@ from fastapi import FastAPI
 from redis.asyncio import Redis, ConnectionPool
 
 from src.api import get_routers
+from src.config import settings
 
-from src.database import drop_tables, init_db
+
+# from src.database import drop_tables, init_db
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     pool = ConnectionPool.from_url(
-        "redis://localhost:6379",
+        settings.REDIS_URL,
         max_connections=10,
-        decode_responses=True      )
+        decode_responses=True
+    )
     http_client = httpx.AsyncClient(
         timeout=30.0,
         follow_redirects=True
