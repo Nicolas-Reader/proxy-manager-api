@@ -3,7 +3,7 @@ from fastapi import APIRouter
 from src.api.sub_groups import get_user_sub_groups
 from src.crud.subscriptions import get_user_subscriptions
 from src.depends import SecurityRequiredDep, UserIdDep, SessionDep
-from src.models import UsersOrm
+from src.models.orm import UsersOrm
 
 router = APIRouter(
     prefix="/users",

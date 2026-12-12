@@ -1,10 +1,10 @@
 import nanoid
 
-from sqlalchemy import select, delete, insert, update
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.crud.subscriptions import _get_subscriptions_by_ids
-from src.models import SubGroupsOrm
+from src.models.orm import SubGroupsOrm
 
 
 async def add_sub_group(session: AsyncSession, user_id: int) -> SubGroupsOrm:

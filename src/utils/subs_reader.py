@@ -2,7 +2,7 @@ from json import JSONDecodeError
 
 from httpx import AsyncClient
 
-from src.models import SubscriptionsOrm
+from src.models.orm import SubscriptionsOrm
 
 
 class SubsReader:

@@ -1,12 +1,10 @@
 from typing import Optional
 
-from fastapi import APIRouter, Request
-from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import APIRouter
 from starlette.exceptions import HTTPException
 
 from src.crud.subscriptions import get_user_subscriptions, add_subscription_to_db, get_user_subscription
-from src.schemas import SubscriptionAddModel
-from src.services.auth import get_user_id_from_token
+from src.models.schemas import SubscriptionAddModel
 
 from src.depends import SessionDep, SecurityRequiredDep, UserIdDep
 

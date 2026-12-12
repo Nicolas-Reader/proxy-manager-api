@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 
 from src.crud.sub_groups import add_sub_group, get_sub_groups, add_subs_to_group, remove_subs_from_group
-from src.schemas import AddSubGroupModel, SubGroupResponse
+from src.models.schemas import AddSubGroupModel, SubGroupResponse
 from src.depends import SessionDep, SecurityRequiredDep, UserIdDep
 
 router = APIRouter(

@@ -1,8 +1,8 @@
-from fastapi import APIRouter, Response, HTTPException, status
+from fastapi import APIRouter, Response, HTTPException
 
 from src.crud.users import add_user_to_db, check_user
-from src.models import UsersOrm
-from src.schemas import UserAddModel
+from src.models.orm import UsersOrm
+from src.models.schemas import UserAddModel
 from src.services.auth import create_access_token
 from src.depends import SessionDep
 

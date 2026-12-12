@@ -1,10 +1,10 @@
 from typing import Optional
 
-from sqlalchemy import select, delete, insert, update
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.models import SubscriptionsOrm
-from src.schemas import SubscriptionAddModel
+from src.models.orm import SubscriptionsOrm
+from src.models.schemas import SubscriptionAddModel
 from src.utils.fake_device_headers import DeviceHeaders
 
 
